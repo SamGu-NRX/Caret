@@ -44,8 +44,8 @@ Frames from the [interactive landing page](https://caret-landing-ebon.vercel.app
 The starter needs Python 3.11+ and macOS 14+. `make app` requires full Xcode; SwiftPM checks can use the Command Line Tools. The local core has no third-party Python dependencies. The selected native executor uses Go 1.26 and a Swift worker when integrated; upstream services have separate setup requirements.
 
 ```sh
-git clone https://github.com/theodorexli/hackathon-2026-09-19.git
-cd hackathon-2026-09-19
+git clone https://github.com/theodorexli/Caret.git
+cd Caret
 git submodule update --init --depth 1 packages/keytype
 make test
 make demo
@@ -53,7 +53,7 @@ make install    # Release Caret.app → /Applications
 make dmg        # writes dist/Caret.dmg locally (gitignored)
 ```
 
-**Prebuilt DMG (no Xcode):** open [GitHub Releases](https://github.com/theodorexli/hackathon-2026-09-19/releases), download `Caret.dmg`, drag Caret into Applications. The build is ad-hoc signed (not notarized). If macOS says Caret is “damaged,” clear the download quarantine, then open again:
+**Prebuilt DMG (no Xcode):** open [GitHub Releases](https://github.com/theodorexli/Caret/releases), download `Caret.dmg`, drag Caret into Applications. The build is ad-hoc signed (not notarized). If macOS says Caret is “damaged,” clear the download quarantine, then open again:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Caret.app
@@ -64,7 +64,7 @@ Gateway skills and Tab completions that call the Python core still need a clone 
 
 Maintainers: push a tag `v*` or run the **Release Caret.dmg** workflow (Actions → workflow_dispatch) to upload a fresh `Caret.dmg` to Releases.
 
-Caret.app starts pinned Screenpipe 0.4.50 on port 3031 (clipboard history on) when that port is free. It resolves the published `screenpipe` binary and bootstraps a Caret-owned launchd job (`dev.caret.hackathon.screenpipe`) so the recorder is not a Caret child. If the port is already taken, it does not start a second recorder. It writes `.local/screenpipe-lease.json` only after `/health` reports the pin version — for a job Caret started, or for an existing matching listener (lease `pid` 0). A listener that is not that pin gets no lease. The built app Info.plist carries `CaretProjectRoot` so the supervisor, skills, memories, and notes can find this repository. `python3 -m caret` can then ask for last-N windows, minutes, or clipboard, newest first. The Caret menu Debug item shows a short last-2 windows / minutes / clipboard preview of what Caret currently sees.
+Caret.app starts pinned Screenpipe 0.4.50 on port 3031 (clipboard history on) when that port is free. It resolves the published `screenpipe` binary and bootstraps a Caret-owned launchd job so the recorder is not a Caret child. If the port is already taken, it does not start a second recorder. It writes `.local/screenpipe-lease.json` only after `/health` reports the pin version — for a job Caret started, or for an existing matching listener (lease `pid` 0). A listener that is not that pin gets no lease. The built app Info.plist carries `CaretProjectRoot` so the supervisor, skills, memories, and notes can find this repository. `python3 -m caret` can then ask for last-N windows, minutes, or clipboard, newest first. The Caret menu Debug item shows a short last-2 windows / minutes / clipboard preview of what Caret currently sees.
 
 The app asks for Accessibility, then shows a blue asterisk beside supported fields and selections. Command–Option opens the action panel; pinned skills use Command–Option–1/2/3. **Caret.app** launches a Python core over the bridge for inline routing and Jev-prepared action offers; Tab completions and gateway writing skills use the same repo via `~/.config/caret/dev.json`.
 
